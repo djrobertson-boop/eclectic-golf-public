@@ -9,32 +9,46 @@
          background: #3F8A45; color: #fff; text-align: center; padding: 48px 20px; }
   h1 { font-size: 2rem; margin: 0 0 8px; }
   p { margin: 0 0 32px; opacity: .9; }
-  a { display: block; max-width: 320px; margin: 0 auto 16px; padding: 16px; border-radius: 12px;
+  a.store { display: block; max-width: 320px; margin: 0 auto 16px; padding: 16px; border-radius: 12px;
       background: #14472F; color: #fff; font-weight: 700; text-decoration: none; border: 3px solid #E8C766; }
+  .note { max-width: 340px; margin: -4px auto 24px; font-size: .9rem; }
+  .hidden { display: none; }
+  footer a { color: #fff; }
 </style>
 <script>
-  // TODO: put the real store links here once the app is live.
   var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.offscriptlogic.eclectic";
-  // iOS not released yet – uncomment when the App Store link exists.
-  // var APP_STORE  = "https://apps.apple.com/app/idYOUR_APP_ID";
+  // Until the App Store version is live, iPhones get the TestFlight beta.
+  // When it's live, set APP_STORE to "https://apps.apple.com/app/id6846534491" and iPhones go straight there.
+  var APP_STORE = "";
+  var TESTFLIGHT = "https://testflight.apple.com/join/FzjuG26x";
+
+  var ua = navigator.userAgent || "";
+  var isAndroid = /android/i.test(ua);
+  var isIPhone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
 
   // Send each phone straight to its own store.
-  var ua = navigator.userAgent || "";
-  if (/android/i.test(ua)) location.replace(PLAY_STORE);
-  // else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document)) location.replace(APP_STORE);
+  if (isAndroid) location.replace(PLAY_STORE);
+  else if (isIPhone && APP_STORE) location.replace(APP_STORE);
 
   document.addEventListener("DOMContentLoaded", function () {
+    var apple = document.getElementById("apple");
+    apple.href = APP_STORE || TESTFLIGHT;
+    apple.textContent = APP_STORE ? "Download on the App Store" : "Try it on iPhone (beta)";
     document.getElementById("play").href = PLAY_STORE;
-    // document.getElementById("apple").href = APP_STORE;
+    if (!APP_STORE) document.getElementById("beta-note").classList.remove("hidden");
+
+    // Each phone only sees its own button; computers see both.
+    if (isIPhone) document.getElementById("play").classList.add("hidden");
+    if (isAndroid) apple.classList.add("hidden");
   });
 </script>
 </head>
 <body>
   <h1>Eclectic Golf Scorecard</h1>
-  <!-- <p>Track your best score on every hole. Choose your phone:</p> -->
-  <p>Track your best score on every hole. Available now for Android:</p>
-  <!-- <a id="apple" href="#">Download on the App Store</a> -->
-  <a id="play" href="#">Get it on Google Play</a>
-  <p style="margin-top:32px;font-size:.9rem"><a href="privacy.html" style="display:inline;background:none;border:0;padding:0;text-decoration:underline;font-weight:400">Privacy policy</a> · <a href="support.html" style="display:inline;background:none;border:0;padding:0;text-decoration:underline;font-weight:400">Support</a></p>
+  <p>Track your best score on every hole.</p>
+  <a class="store" id="apple" href="#">Try it on iPhone (beta)</a>
+  <div class="note hidden" id="beta-note">The iPhone version is in beta through Apple's TestFlight app, which the link helps you install.</div>
+  <a class="store" id="play" href="#">Get it on Google Play</a>
+  <footer style="margin-top:32px;font-size:.9rem"><a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></footer>
 </body>
 </html>
