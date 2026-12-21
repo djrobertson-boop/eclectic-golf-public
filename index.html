@@ -17,9 +17,8 @@
 </style>
 <script>
   var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.offscriptlogic.eclectic";
-  // Until the App Store version is live, iPhones get the TestFlight beta.
-  // When it's live, set APP_STORE to "https://apps.apple.com/app/id6846534491" and iPhones go straight there.
-  var APP_STORE = "";
+  // The App Store version is live: iPhones go straight there. (Set APP_STORE to "" to send them to the TestFlight beta instead.)
+  var APP_STORE = "https://apps.apple.com/us/app/eclectic-golf-scorecard/id6846534491";
   var TESTFLIGHT = "https://testflight.apple.com/join/FzjuG26x";
 
   var ua = navigator.userAgent || "";
@@ -46,7 +45,7 @@
 <body>
   <h1>Eclectic Golf Scorecard</h1>
   <p>Track your best score on every hole.</p>
-  <a class="store" id="apple" href="#">Try it on iPhone (beta)</a>
+  <a class="store" id="apple" href="https://apps.apple.com/us/app/eclectic-golf-scorecard/id6846534491">Download on the App Store</a>
   <div class="note hidden" id="beta-note">The iPhone version is in beta through Apple's TestFlight app, which the link helps you install.</div>
   <a class="store" id="play" href="#">Get it on Google Play</a>
   <footer style="margin-top:32px;font-size:.9rem"><a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></footer>
